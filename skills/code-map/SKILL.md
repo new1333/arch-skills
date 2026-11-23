@@ -1,6 +1,6 @@
 ---
 name: code-map
-description: Use when the target project has (or needs) a code map in docs/code-map/ — consult it before any feature work and keep its entries fresh in the same change as the code — or when the user invokes init (chart an existing unmapped codebase), update (reconcile the map against git history), or status (one-line freshness report).
+description: Use when the project has or needs a code map in docs/code-map/ — consult it before any feature work — or when the user invokes init (chart an unmapped codebase), update (reconcile with git history), status (one-line freshness report).
 ---
 
 # code-map
