@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>film — live preview</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink: #000; --bone: #fff; --mist: #aaa; --red: #f33; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone); overflow: hidden; font-family: JBM, "Microsoft YaHei", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; background: #000; }
+  #stage canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+  #bar { display: flex; align-items: center; gap: 14px; padding: 10px 16px; font-size: 14px; user-select: none; }
+  button { background: none; border: 1px solid color-mix(in srgb, var(--bone) 25%, transparent); color: var(--bone); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--red); color: var(--red); }
+  #tc { min-width: 108px; color: var(--mist); }
+  #scene { min-width: 150px; color: var(--mist); }
+  #fps { min-width: 64px; color: var(--mist); text-align: right; }
+  #tl { position: relative; flex: 1; height: 26px; cursor: pointer; }
+  #segs { position: absolute; inset: 8px 0; display: flex; }
+  #segs i { display: block; height: 100%; border-right: 1px solid var(--ink); background: color-mix(in srgb, var(--bone) 22%, transparent); }
+  #segs i.on { background: var(--bone); }
+  #ph { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); pointer-events: none; }
+  #ph::after { content: ""; position: absolute; left: -4px; top: -1px; border: 5px solid transparent; border-top-color: var(--red); }
+  #hint { color: var(--mist); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"></div>
+  <div id="bar">
+    <button id="play" title="播放 / 暂停（空格）">▶</button>
+    <span id="tc">00:00.00</span>
+    <div id="tl" title="点击或拖动跳转"><div id="segs"></div><div id="ph"></div></div>
+    <span id="scene"></span>
+    <span id="fps"></span>
+    <button id="fs" title="全屏（F）">全屏</button>
+    <span id="hint">空格 播放 · ←/→ 逐帧 · Shift+←/→ 一拍 · Home 回到开头</span>
+  </div>
+</div>
+<script type="module" src="./src/player.js"></script>
+</body>
+</html>

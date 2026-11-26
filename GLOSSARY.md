@@ -66,3 +66,17 @@ _Avoid_: 每次全量重扫（贵到没人跑，恰与防腐烂相反）；对�
 **status（新鲜度报告）**:
 只读探测器：读各模块新鲜度头 + git diff 计数，输出一行「N/M 模块 stale、落后 X commits」，零写入。
 _Avoid_: 当作 update 的别名——status 只看，update 才修。
+
+### stack-select 域
+
+**非领域功能（non-domain functionality）**:
+换一个项目也原样需要的功能（日期、表单校验、请求重试、虚拟列表）；找库的触发对象。领域逻辑不在其内。
+_Avoid_: 把「代码短」当作免查理由——安全敏感的代码再短也查。
+
+**找库（lookup）**:
+写非领域功能前的固定流程：看 `package.json` → 取至多 3 个候选 → 先筛后查、逐项实时核验 → 有能用的就用，全被否决才手写并留注释。
+_Avoid_: 凭记忆直接推荐库；把「搜到了」当作「核验过」；核验项查不到时用记忆补结论（应记未核实）。
+
+**选型段（selection section）**:
+带 `package.json` 的项目首次触发时写进其 AGENTS.md/CLAUDE.md 的自足段：找库纪律的常驻版。
+_Avoid_: 视作 stack-select skill 的一部分（它自足生效，无需安装 skill）；与 code-map 的硬门槛段混用——那段管项目内复用，这段管项目外的库。

@@ -1,0 +1,9 @@
+node_modules/
+out/
+preview/
+audio/
+film/fonts/
+film/src/generated/
+# frame sequences written by tools/import.mjs — rebuild them from the source clip
+assets/*/*.jpg
+assets/*/*.png

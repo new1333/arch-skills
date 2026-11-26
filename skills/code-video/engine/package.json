@@ -1,0 +1,25 @@
+{
+  "name": "code-video-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A film built entirely from code: the picture is a pure function of the frame number.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "synth": "node tools/synth.mjs",
+    "still": "node tools/still.mjs",
+    "play": "node tools/play.mjs",
+    "scan": "node tools/scan.mjs",
+    "render": "node tools/render.mjs",
+    "verify": "node tools/verify.mjs",
+    "film": "npm run build && npm run synth && npm run scan && npm run render && npm run verify"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "puppeteer-core": "^25.18.1",
+    "subset-font": "^2.9.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}
